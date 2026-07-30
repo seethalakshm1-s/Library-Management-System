@@ -1,6 +1,20 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
+class User {
+    private String userId;
+    private String password;
+
+    public User(String userId, String password) {
+        this.userId = userId;
+        this.password = password;
+    }
+
+    public boolean login(String userId, String password) {
+        return this.userId.equals(userId) && this.password.equals(password);
+    }
+}
+
 class Book {
     private int id;
     private String title;
@@ -30,7 +44,7 @@ class Book {
         issued = false;
     }
     
-    @Override
+
     public String toString() {
         return "ID: " + id +
                 ", Title: " + title +
@@ -41,6 +55,7 @@ class Book {
 
 class Library {
     private ArrayList<Book> books = new ArrayList<>();
+    
 
     public void addBook(Book book) {
         books.add(book);
@@ -118,6 +133,26 @@ public class LibraryManagement {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Library library = new Library();
+        
+        User user = new User("admin", "1234");
+        System.out.println("================================");
+        System.out.println("   LIBRARY MANAGEMENT SYSTEM");
+        System.out.println("================================");
+
+        System.out.print("Enter User ID: ");
+        String userId = sc.nextLine();
+
+        System.out.print("Enter Password: ");
+        String password = sc.nextLine();
+
+        if (!user.login(userId, password)) {
+            System.out.println("\nInvalid User ID or Password!");
+            sc.close();
+            return;
+        }
+
+        System.out.println("\nLogin Successful!");
+
 
         while (true) {
             System.out.println("\n===== Library Management System =====");
