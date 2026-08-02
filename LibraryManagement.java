@@ -51,6 +51,13 @@ class Book {
                 ", Author: " + author +
                 ", Status: " + (issued ? "Issued" : "Available");
     }
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+   public void setAuthor(String author) {
+       this.author = author;
+   }
 }
 
 class Library {
@@ -128,6 +135,18 @@ public void displayAvailableBooks() {
         System.out.println("No available books.");
     }
 }
+    public void updateBook(int id, String newTitle, String newAuthor) {
+    for (Book book : books) {
+        if (book.getId() == id) {
+            book.setTitle(newTitle);
+            book.setAuthor(newAuthor);
+            System.out.println("Book updated successfully.");
+            return;
+        }
+    }
+
+    System.out.println("Book not found.");
+}
     public void countBooks() {
     System.out.println("Total number of books: " + books.size());
 
@@ -181,7 +200,8 @@ public class LibraryManagement {
             System.out.println("5. Delete Book");
             System.out.println("6. Display Available book");
             System.out.println("7. Count Books");
-            System.out.println("8. Exit");
+            System.out.println("8. Update Book");
+            System.out.println("9. Exit");
             System.out.print("Enter your choice: ");
 
             int choice = sc.nextInt();
@@ -228,6 +248,17 @@ public class LibraryManagement {
                     library.countBooks();
                     break;
                 case 8:
+                    System.out.print("Enter Book ID to update: ");
+                    int updateId = sc.nextInt();
+                    sc.nextLine(); 
+                    System.out.print("Enter New Title: ");
+                    String newTitle = sc.nextLine();
+
+                    System.out.print("Enter New Author: ");
+                    String newAuthor = sc.nextLine();
+                    library.updateBook(updateId, newTitle, newAuthor);
+                    break;
+                case 9:
                     System.out.println("Thank you for using the system.");
                     sc.close();
                     System.exit(0);
