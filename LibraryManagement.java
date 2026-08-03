@@ -164,6 +164,16 @@ public void displayAvailableBooks() {
     System.out.println("Issued books: " + issued);
     System.out.println("Available books: " + available);
 }
+
+public void searchBookById(int id) {
+    for (Book book : books) {
+        if (book.getId() == id) {
+            System.out.println(book);
+            return;
+        }
+    }
+    System.out.println("Book not found.");
+}
 }
 
 public class LibraryManagement {
@@ -199,9 +209,10 @@ public class LibraryManagement {
             System.out.println("4. Return Book");
             System.out.println("5. Delete Book");
             System.out.println("6. Display Available book");
+            System.out.println("7. Update Book");
             System.out.println("7. Count Books");
-            System.out.println("8. Update Book");
-            System.out.println("9. Exit");
+            System.out.println("9. Search Book by ID");
+            System.out.println("10. Exit");
             System.out.print("Enter your choice: ");
 
             int choice = sc.nextInt();
@@ -244,10 +255,8 @@ public class LibraryManagement {
                 case 6:
                     library.displayAvailableBooks();
                     break;
+               
                 case 7:
-                    library.countBooks();
-                    break;
-                case 8:
                     System.out.print("Enter Book ID to update: ");
                     int updateId = sc.nextInt();
                     sc.nextLine(); 
@@ -258,7 +267,15 @@ public class LibraryManagement {
                     String newAuthor = sc.nextLine();
                     library.updateBook(updateId, newTitle, newAuthor);
                     break;
+                case 8:
+                    library.countBooks();
+                    break;
                 case 9:
+                    System.out.print("Enter Book ID: ");
+                    int searchId = sc.nextInt();
+                    library.searchBookById(searchId);
+                    break;
+                case 10:
                     System.out.println("Thank you for using the system.");
                     sc.close();
                     System.exit(0);
